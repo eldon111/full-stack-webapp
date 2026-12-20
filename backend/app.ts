@@ -55,7 +55,7 @@ const appService: FastifyPluginAsync = async (server: FastifyInstance) => {
   server.register(cors, {
     credentials: true,
     origin: (origin, cb) => {
-      server.log.info('CORS origin: ', origin);
+      server.log.info({ origin }, 'CORS origin');
       if (!origin) {
         // Allow requests with no origin (like mobile apps, curl, etc)
         return cb(null, true);
